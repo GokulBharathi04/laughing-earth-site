@@ -1,8 +1,7 @@
 ---
 import { NAV } from '../config/site';
-import mark from '../assets/brand/logo-mark.webp';
-// Client logo (Nov 2026): the globe-and-leaves mark, cut from the client's
-// 'Laughing Earth Logo.jpeg' onto transparency, plus the name as live text.
+import logo from '../assets/brand/logo.webp';
+// Client logo (Dec 2026): the full new logo, plus the name as live text.
 // Imported from src/assets so the built file name is hashed (no stale caches).
 interface Props {
   href?: string;
@@ -20,9 +19,9 @@ const Tag = href ? 'a' : 'span';
 >
   <img
     class="logo__mark"
-    src={mark.src}
-    width="48"
-    height="48"
+    src={logo.src}
+    width={logo.width}
+    height={logo.height}
     alt=""
     decoding="async"
   />
@@ -46,8 +45,8 @@ const Tag = href ? 'a' : 'span';
   }
 
   .logo__mark {
-    width: 1.6em;
-    height: 1.6em;
+    width: auto;
+    height: 52px;
     flex: none;
     object-fit: contain;
   }

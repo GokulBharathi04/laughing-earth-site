@@ -7,7 +7,7 @@ import '../styles/gifts.css';
 import Icon from '../components/Icon.astro';
 import PypCredit from '../components/PypCredit.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
-import mark from '../assets/brand/logo-mark.webp';
+import logo from '../assets/brand/logo.webp';
 import { NAV, POLICIES, SITE, whatsappLink, WHATSAPP_MESSAGES } from '../config/site';
 
 interface Props {
@@ -64,7 +64,7 @@ const menuLinks = [
           <span>Menu</span>
         </button>
         <a class="g-mark" href="#top" aria-label={`${brand}: back to the top`}>
-          <img src={mark.src} width="48" height="48" alt="" /><span>{SITE.name} <small>{SIDE_NAME}</small></span>
+          <img src={logo.src} width={logo.width} height={logo.height} alt="" /><span>{SITE.name} <small>{SIDE_NAME}</small></span>
         </a>
       </div>
       <!-- Rounded switch on the true centre of the bar, as on the Landscaping side -->

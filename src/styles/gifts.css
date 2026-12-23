@@ -406,8 +406,8 @@ html {
   white-space: nowrap;
 }
 .g-mark img {
-  width: 32px;
-  height: 32px;
+  width: auto;
+  height: 54px;
 }
 /* "Eco Favours" runs on from the name on wide screens and drops to a small
    second line where the bar is tighter, as "Landscaping Studio" does */
@@ -415,6 +415,9 @@ html {
   font-size: 1em;
 }
 @media (max-width: 1240px) {
+  .g-mark img {
+    height: 48px;
+  }
   .g-mark small {
     display: block;
     margin-top: 3px;

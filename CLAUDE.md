@@ -13,5 +13,5 @@ This is a static website for Laughing Earth (Chennai), built by Pick your Pixel.
 - Body text 16px minimum and WCAG AA contrast on every background.
 - No `maximum-scale` in the viewport meta. Respect `prefers-reduced-motion`. No scroll hijacking.
 - Placeholder images go in `public/images/` with descriptive filenames; list every one in `IMAGES-NEEDED.md` with its purpose and ideal size.
-- WhatsApp links use `https://wa.me/918668196940?text=` with a URL-encoded, pre-filled message.
+- WhatsApp links use `https://wa.me/918668196940?text=` (Landscaping page: `917695814300`, via `landscapingWhatsappLink`) with a URL-encoded, pre-filled message.
 - After each phase: run the dev server, check pages at 375px, 768px and 1440px, fix issues, then summarise what was built and what I should review.

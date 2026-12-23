@@ -6,7 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { SplitText } from 'gsap/SplitText';
-import { whatsappLink } from '../../config/site';
+import { landscapingWhatsappLink } from '../../config/site';
 import { init as enquiry } from './enquiry';
 import { buildServicesStage } from './services-stage';
 
@@ -167,7 +167,7 @@ export function init() {
       if (!form.reportValidity()) return;
       let msg = `Hi Laughing Earth! I'd like to discuss a landscaping project. This is ${name.value.trim()}.`;
       if (callback) msg += ` Please call me back on ${phone.value.trim()}.`;
-      window.open(whatsappLink(msg), '_blank', 'noopener');
+      window.open(landscapingWhatsappLink(msg), '_blank', 'noopener');
       const a = qs('.card-form', card);
       const b = qs('.card-done', card);
       a.style.display = 'none';

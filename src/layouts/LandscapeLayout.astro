@@ -5,7 +5,7 @@
 import { withBase } from '../lib/url';
 import '../styles/landscape.css';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
-import mark from '../assets/brand/logo-mark.webp';
+import logo from '../assets/brand/logo.webp';
 import { NAV, SITE, WHATSAPP_MESSAGES } from '../config/site';
 
 interface Props {
@@ -67,7 +67,7 @@ const pageLinks = [NAV.about, NAV.contact];
     <header class="site-head" data-header>
       <div class="head-start">
         <a class="wordmark" href="#top" aria-label="Laughing Earth Landscaping Studio: back to the top">
-          <img src={mark.src} width="48" height="48" alt="" /><span>{SITE.name} <small>Landscaping Studio</small></span>
+          <img src={logo.src} width={logo.width} height={logo.height} alt="" /><span>{SITE.name} <small>Landscaping Studio</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Page sections">
           {chapterLinks.map((l) => <a href={l.href}>{l.label}</a>)}
@@ -115,7 +115,7 @@ const pageLinks = [NAV.about, NAV.contact];
       </div>
     </div>
 
-    <WhatsAppButton message={WHATSAPP_MESSAGES.landscaping} />
+    <WhatsAppButton message={WHATSAPP_MESSAGES.landscaping} number={SITE.landscaping.whatsappNumber} />
 
     <script>
       import { init } from '../scripts/landscaping/chapters';

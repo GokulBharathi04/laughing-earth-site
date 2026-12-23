@@ -258,9 +258,10 @@ html {
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
+/* The full logo (globe, leaves and lettering), so it stands taller than a plain mark */
 .wordmark img {
-  width: 34px;
-  height: 34px;
+  width: auto;
+  height: 60px;
 }
 /* Equal side columns keep the switch on the true centre of the screen */
 .head-start {
@@ -282,8 +283,7 @@ html {
     gap: 8px;
   }
   .site-head .wordmark img {
-    width: 30px;
-    height: 30px;
+    height: 54px;
   }
 }
 .desktop-nav a {
@@ -1370,6 +1370,9 @@ html {
 .foot-grid .wordmark {
   font-size: 24px;
 }
+.foot-grid .wordmark img {
+  height: 104px;
+}
 .foot-grid p {
   margin: 14px 0 0;
   font-weight: 300;
@@ -1538,6 +1541,12 @@ html {
   padding: 28px 22px;
   background:
     radial-gradient(closest-side at 50% 50%, rgb(var(--deep-rgb) / 0.5), rgb(var(--deep-rgb) / 0)),
+    linear-gradient(0deg, rgb(var(--deep-rgb) / 0.4), rgb(var(--deep-rgb) / 0) 40%);
+}
+/* A pale picture (the stone cladding) needs a deeper pool for the name to read */
+.ring-card[data-pale] .ring-over {
+  background:
+    radial-gradient(closest-side at 50% 50%, rgb(var(--deep-rgb) / 0.62), rgb(var(--deep-rgb) / 0.3)),
     linear-gradient(0deg, rgb(var(--deep-rgb) / 0.4), rgb(var(--deep-rgb) / 0) 40%);
 }
 .ring-num {
@@ -2465,6 +2474,9 @@ html {
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--on-media-soft);
+  }
+  .site-head .wordmark img {
+    height: 46px; /* clear of the switch on the row below */
   }
 }
 

@@ -18,7 +18,7 @@ export function init() {
 
     let shown = 0;
     cards.forEach((card) => {
-      const match = slug === 'all' || card.dataset.category === slug;
+      const match = slug === 'all' || (card.dataset.category ?? '').split(' ').includes(slug);
       card.hidden = !match;
       if (match) shown += 1;
     });

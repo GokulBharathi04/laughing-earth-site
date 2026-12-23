@@ -22,14 +22,15 @@ photo of the real gift, 800 × 800 px square, under 90 KB, same file name.
 | `product-green-hug.webp` | The Green Hug | Flowering sapling in the recycled-bottle bag |
 | `product-bamboo-bliss.webp` | Bamboo Bliss | The gift box: three bamboo shoots, glass container, pebbles, card |
 | `product-the-minis.webp` | The Minis | **Own photo**: Minis.jpeg |
-| `product-indoor-greenies.webp` | Indoor Greenies (also the banner's featured gift) | **Own photo** (19 Nov 2026): Indoor Greenies/Indoor Greenies 1.jpeg, the aglaonema in the white Laughing Earth planter |
+| `product-indoor-greenies.webp` | Indoor Greenies (the banner's featured gift only) | **Own photo** (19 Nov 2026): Indoor Greenies/Indoor Greenies 1.jpeg, the aglaonema in the white Laughing Earth planter |
+| `product-{snake-plant,aglaonema,pothos,jade,cactus-succulents,syngonium}.webp` | The six Indoor Greenies | **Client photos** (Dec 2026): Eco Favours/Indoor Greenies photos/In the catalogue, cropped square |
 | `product-butterfly-box.webp` | Butterfly Box | **Own photo**: Butterfly seed box.jpeg |
 | `product-cotton-potli.webp` | Cotton Potli | **Own photo**: Potli Bag.webp (close crop of the coloured potlis) |
 | `product-jute-potli.webp` | Jute Potli | **Own photo**: Potli Bag.webp |
 | `product-single-seed-ball.webp` | Single Seed Ball Pack | **Own photo** (19 Nov 2026): Seed Balls.jpeg, the thank-you card with seed balls |
 | `product-seed-pens-pencils.webp` | Seed Pens & Pencils | The seed pens and pencils |
 | `product-diy-grow-kit.webp` | DIY Grow Kit | **Own photo** (19 Nov 2026): DIY Kit.jpeg, the kit laid out by its box |
-| `product-thamboolam-bags.webp` | The thamboolam bag (all four sizes) | **Own photo**: Thamboolam Bags.jpeg. One photo for every size; add one per size if you have them |
+| `product-thamboolam-bags.webp` | The thamboolam bag (all six sizes) | **Own photo**: Thamboolam Bags.jpeg. One photo for every size; add one per size if you have them |
 
 Single Seed Ball Pack and DIY Grow Kit also have a card of their own below the banner,
 after the three kinds of gift: `product-single-seed-ball-wide.webp` and
@@ -60,13 +61,11 @@ Before launch, check each stock clip's page on mixkit.co for its current licence
 
 ## Logo
 
-Done (Nov 2026): the client's logo (`Laughing Earth Logo.jpeg`, kept in
-`src/assets/brand/logo-original.jpeg`). The globe-and-leaves mark was cut onto
-transparency as `src/assets/brand/logo-mark.webp` (512 px master
-`logo-mark-512.png`), used by `src/components/Logo.astro` with the name as live
-text, plus `public/favicon-32.png`, `favicon-48.png` and `apple-touch-icon.png`.
-The curved "LAUGHING EARTH" lettering in the file is dark grey on black, so it is
-not used on the dark headers. Still nice to have: the logo as **SVG**.
+Done (Dec 2026): the client's new full logo, `Landscape-studio/Laughing-Earth-logo.png`,
+trimmed to `src/assets/brand/logo.webp` and used on every page with the name as live text.
+`public/favicon-32.png`, `favicon-48.png` and `apple-touch-icon.png` are its globe and leaves
+only, since the lettering is unreadable that small. The previous logo is kept in
+`src/assets/brand/` (`logo-original.jpeg`, `logo-mark*`), no longer used.
 
 ### Landscaping page (Phase 3, stone and paving restyle)
 
@@ -120,7 +119,7 @@ the front (`-movflags +faststart`) so playback starts quickly.
 
 | Name | Where it's used | Clip now | Ideal replacement |
 | --- | --- | --- | --- |
-| `land-hero-banner` | Hero background (10 s loop) | The client's banner film: lit stepping stones at dusk, Laughing Earth logo in the corner (client's 1920×1080 export, `Banner_video.mp4`) | Done; a lighter 1080p encode would help mobile |
+| `land-hero-banner` | Hero background (10 s loop) | The client's banner film: lit stepping stones at dusk, no logo in the picture (client's 1920×1080 `Landscape-studio/Banner-video.mp4`, Dec 2026, re-encoded for the web without sound) | Done |
 | `land-services-aerial` | "Our services" background (10 s loop) | The client's aerial garden film, Laughing Earth logo in the corner (client's 2688×1512 export, `Garden video.mp4`) | Done; a lighter 1080p encode would help mobile |
 | `land-hero-stone-wall` | Hero background (16 s loop) | Stone retaining wall and steps below a lawn (#15318) | Slow pass along a wall, steps or patio Laughing Earth built |
 | `land-rain-stones` | Monsoon curtain, frame 1 | Rain on smooth stones (#21194) | Rain running off one of their patios |
@@ -184,6 +183,7 @@ on phones). To replace one, export the same three sizes under the same names.
 | `svc-gardening-services` | Gardening services | Gardening service.jpeg (top panel, right of its label; enlarged 1.8x for the desktop picture) |
 | `svc-miyawaki-butterfly` | Miyawaki & butterfly gardens | Butterfly Garden/Butterfly Garden 1 (centre) |
 | `svc-irrigation` | Automated water irrigation | Water Irrigation/Water Irrigation 1 (right, on the controller) |
+| `svc-wall-cladding` | Wall cladding – natural stone | Landscape-studio/natural Stones12 (centre) |
 
 **Photos in each service's slider** (the pictures side of the details panel, after the
 card's own picture, in story order), resized keeping their own shape to
@@ -199,6 +199,7 @@ photo used for the card is left out, so its g-number is skipped.
 | `svc-gardening-services` | Gardening service.jpeg (g1, the labelled collage, whole) |
 | `svc-miyawaki-butterfly` | Miyawaki/Miyawaki 1–3 (g1–g3), Butterfly Garden/Butterfly Garden 2 (g5) |
 | `svc-irrigation` | Water Irrigation/Water Irrigation 2 (g2) |
+| `svc-wall-cladding` | Landscape-studio/natural Stones 19, 1, 13, 20, 21, 22, 23 (g1–g7) |
 
 **Hand fan behind each ring card** (hover, pointer devices only): `<name>-fan<k>.webp`,
 4:5, 360 x 450, WebP quality 74, same touch-up. Loaded only where hover exists.
@@ -211,6 +212,7 @@ photo used for the card is left out, so its g-number is skipped.
 | `svc-gardening-services` | Gardening Services.jpg.jpeg (first batch), the collage's "Potting" and "Soil Preparation" panels (cropped clear of their labels) |
 | `svc-miyawaki-butterfly` | Miyawaki/Miyawaki 1–2, Butterfly Garden/Butterfly Garden 2 |
 | `svc-irrigation` | Water Irrigation/Water Irrigation 2, Automated Water Irrigation Systems.jpg.jpeg (first batch) |
+| `svc-wall-cladding` | Landscape-studio/natural Stones 19, 21, 22 |
 
 `about-aerial-{800,1400}.webp` (3:2, About section) is cut from the client's own aerial
 film poster, cropped from the left so the video's watermark is left out.

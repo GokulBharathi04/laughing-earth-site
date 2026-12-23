@@ -3,8 +3,8 @@ import { withBase } from '../lib/url';
 import LandscapeLayout from '../layouts/LandscapeLayout.astro';
 import Icon from '../components/Icon.astro';
 import PypCredit from '../components/PypCredit.astro';
-import mark from '../assets/brand/logo-mark.webp';
-import { SITE, NAV, POLICIES, whatsappLink, WHATSAPP_MESSAGES } from '../config/site';
+import logo from '../assets/brand/logo.webp';
+import { SITE, NAV, POLICIES, landscapingWhatsappLink, WHATSAPP_MESSAGES } from '../config/site';
 
 // Four parts, in the order the client set out:
 //  1. the banner and its enquiry card, exactly as on the previous version;
@@ -30,7 +30,7 @@ const pic = (file: string) => withBase(`/images/land-studio/${file}`);
 // (default: the middle). includes = the same text as a quick list.
 type Photo = { n: number; w: number; h: number; alt: string; pos?: string; whole?: boolean };
 type Part = { text: string; photos: Photo[] };
-const services: { name: string; slug: string; detail: number[]; story: Part[]; includes: string[]; alt: string }[] = [
+const services: { name: string; pale?: boolean; slug: string; detail: number[]; story: Part[]; includes: string[]; alt: string }[] = [
   {
     name: 'Landscape design',
     slug: 'svc-landscape-design',
@@ -135,6 +135,29 @@ const services: { name: string; slug: string; detail: number[]; story: Part[]; i
     includes: ['Drip irrigation', 'Sprinkler systems', 'Customised irrigation layouts', 'Automatic timer controls'],
     alt: 'A gardener laying drip irrigation lines in a planted bed below the wall-mounted irrigation controller',
   },
+  {
+    // Added Dec 2026: text from the client's Landscape Studio catalogue, page 10.
+    name: 'Wall cladding\u00a0– natural stone', // no-break space: the dash never starts a line
+    pale: true,
+    slug: 'svc-wall-cladding',
+    detail: [800, 1000],
+    story: [
+      {
+        text: 'Natural stone brings timeless character and texture to any wall. Our wall cladding uses rugged, split-face natural stone, hand-fitted in an irregular pattern with fine, neat joints, so every wall has a one-of-a-kind, handcrafted look. Available in warm earthy tones, from soft beige and golden yellow to rich rust-brown, it suits indoor feature walls, entrance façades, boundary walls and garden spaces alike. Durable, weather-resistant and low on maintenance, natural stone cladding ages gracefully and adds a lasting sense of strength and warmth to your home or landscape.',
+        photos: [
+          { n: 1, w: 1200, h: 1200, alt: 'A stone-clad wall with a large round window framed in brick' },
+          { n: 2, w: 1200, h: 1600, alt: 'Stone-clad pillars and a curved garden wall beside a pool and lawn' },
+          { n: 3, w: 1200, h: 1600, alt: 'An indoor feature wall clad in pale beige natural stone' },
+          { n: 4, w: 1200, h: 2134, alt: 'A tall stone-clad wall with wooden-framed windows' },
+          { n: 5, w: 1200, h: 1200, alt: 'Close view of split-face stones in rust, gold and grey-brown, fitted in an irregular pattern' },
+          { n: 6, w: 1200, h: 1200, alt: 'A rust-brown stone-clad wall behind a slender green plant' },
+          { n: 7, w: 1200, h: 1200, alt: 'A stone-clad boundary wall in golden and rust tones, with a plant at its foot' },
+        ],
+      },
+    ],
+    includes: ['Split-face natural stone', 'Hand-fitted irregular pattern', 'Indoor feature walls', 'Entrance façades', 'Boundary walls', 'Garden spaces'],
+    alt: 'A curved garden wall and doorway clad in natural stone, dappled with sunlight among palms and shrubs',
+  },
 ];
 const photo = (slug: string, n: number, w: 720 | 1200) => pic(`${slug}-g${n}-${w}.webp`);
 // The pictures side of the details panel: the card's own picture first, then
@@ -181,6 +204,7 @@ const fanCount: Record<string, number> = {
   'svc-gardening-services': 3,
   'svc-miyawaki-butterfly': 3,
   'svc-irrigation': 2,
+  'svc-wall-cladding': 3,
 };
 
 const pad = (i: number) => String(i).padStart(2, '0');
@@ -189,7 +213,7 @@ const a = SITE.address;
 
 <LandscapeLayout
   title="Landscaping Services & Garden Design in Chennai"
-  description="Laughing Earth Landscaping Studio, Chennai: landscape and hardscape design, landscape maintenance, gardening services, Miyawaki and butterfly gardens, and automated irrigation. Where nature meets design."
+  description="Laughing Earth Landscaping Studio, Chennai: landscape and hardscape design, landscape maintenance, gardening services, Miyawaki and butterfly gardens, automated irrigation, and natural stone wall cladding. Where nature meets design."
 >
   <section class="hero chapter" aria-labelledby="lh-title">
     <video id="lh-video" class="bleed" poster={withBase('/images/poster-land-hero-banner.webp')} muted loop playsinline disablepictureinpicture preload="auto" aria-hidden="true" tabindex="-1">
@@ -220,6 +244,7 @@ const a = SITE.address;
                   class="ring-card"
                   data-ring-card
                   data-name={s.name}
+                  data-pale={s.pale ? '' : undefined}
                   data-detail={pic(`${s.slug}-detail.webp`)}
                   role="group"
                   aria-roledescription="slide"
@@ -342,8 +367,8 @@ const a = SITE.address;
         <ul class="svc-d-list" data-svc-d-list></ul>
         <p class="svc-d-note">Every project starts with a site visit and a written quote.</p>
         <div class="svc-d-actions">
-          <a class="svc-d-call" href={SITE.phoneHref}>Or call {SITE.phoneDisplay}</a>
-          <a class="pill primary svc-d-cta" data-svc-d-cta href={whatsappLink(WHATSAPP_MESSAGES.landscaping)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-label="landscaping_service_quote">Contact us for quotes</a>
+          <a class="svc-d-call" href={SITE.landscaping.phoneHref}>Or call {SITE.landscaping.phoneDisplay}</a>
+          <a class="pill primary svc-d-cta" data-svc-d-cta href={landscapingWhatsappLink(WHATSAPP_MESSAGES.landscaping)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-label="landscaping_service_quote">Contact us for quotes</a>
         </div>
       </div>
       <button class="svc-d-close" type="button" data-svc-d-close data-svc-d-chrome aria-label="Close details"><Icon name="close" size={20} /></button>
@@ -428,12 +453,12 @@ const a = SITE.address;
         <h2 id="contact-title">Let’s bring your outdoor space <em>to life</em></h2>
         <p>Tell us about your garden, terrace or commercial space and we will design something that stands the test of time.</p>
         <ul class="cta-lines" role="list">
-          <li><Icon name="phone" size={18} /><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></li>
+          <li><Icon name="phone" size={18} /><a href={SITE.landscaping.phoneHref}>{SITE.landscaping.phoneDisplay}</a></li>
           <li><Icon name="mail" size={18} /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           <li><Icon name="pin" size={18} /><span>{a.locality}, {a.city}</span></li>
         </ul>
         <div class="cta-actions">
-          <a class="pill primary" href={whatsappLink(WHATSAPP_MESSAGES.landscaping)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-label="landscaping_contact">Chat on WhatsApp</a>
+          <a class="pill primary" href={landscapingWhatsappLink(WHATSAPP_MESSAGES.landscaping)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-label="landscaping_contact">Chat on WhatsApp</a>
           <a class="pill ghost" href={NAV.contact.href}>Book a site visit</a>
         </div>
       </div>
@@ -462,7 +487,7 @@ const a = SITE.address;
   <footer class="ink foot-ch chapter" data-own-motion>
     <div class="foot-grid">
       <div>
-        <a class="wordmark" href="#top"><img src={mark.src} width="48" height="48" alt="" /><span>{SITE.name}</span></a>
+        <a class="wordmark" href="#top"><img src={logo.src} width={logo.width} height={logo.height} alt="" /><span>{SITE.name}</span></a>
         <p>{SITE.brandLine}</p>
         <p><a href={SITE.instagram} target="_blank" rel="noopener noreferrer">Follow us on Instagram</a></p>
       </div>
@@ -478,8 +503,8 @@ const a = SITE.address;
         <h2>Visit or call</h2>
         <address>
           <p>{a.street}, {a.locality}, {a.city}, {a.region} {a.postalCode}</p>
-          <p><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></p>
-          <p><a href={whatsappLink(WHATSAPP_MESSAGES.general)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-label="footer">WhatsApp us</a></p>
+          <p><a href={SITE.landscaping.phoneHref}>{SITE.landscaping.phoneDisplay}</a></p>
+          <p><a href={landscapingWhatsappLink(WHATSAPP_MESSAGES.general)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-label="footer">WhatsApp us</a></p>
           <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
         </address>
       </div>

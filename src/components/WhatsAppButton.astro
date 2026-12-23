@@ -1,18 +1,20 @@
 ---
-import { whatsappLink, WHATSAPP_MESSAGES } from '../config/site';
+import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '../config/site';
 
 // Floating click-to-chat button, shown on every page: the WhatsApp logo on its own
 // (brand green disc, white glyph), so it reads instantly as WhatsApp on any theme.
 interface Props {
   message?: string;
+  /** wa.me number; the Landscaping page passes its own */
+  number?: string;
 }
 
-const { message = WHATSAPP_MESSAGES.general } = Astro.props;
+const { message = WHATSAPP_MESSAGES.general, number = SITE.whatsappNumber } = Astro.props;
 ---
 
 <a
   class="wa-float"
-  href={whatsappLink(message)}
+  href={whatsappLink(message, number)}
   target="_blank"
   rel="noopener noreferrer"
   aria-label="Chat on WhatsApp"

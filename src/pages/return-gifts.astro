@@ -10,19 +10,29 @@ import { SITE, whatsappLink, WHATSAPP_MESSAGES } from '../config/site';
 
 const { categories, products } = catalogue;
 const categoryName = Object.fromEntries(categories.map((c) => [c.slug, c.name]));
-const countIn = (slug: string) => products.filter((p) => p.category === slug).length;
+// Every filter a gift answers to: its own category, plus The Most Loved if marked.
+const filtersOf = (p: (typeof products)[number]) => ['mostLoved' in p && p.mostLoved ? 'most-loved' : '', p.category].filter(Boolean);
+const countIn = (slug: string) => products.filter((p) => filtersOf(p).includes(slug)).length;
 
 // One photograph per kind of gift, taken from the catalogue itself.
 const kinds = [
-  { slug: 'plants', image: '/images/product-little-smiles' },
-  { slug: 'seeded-return-gifts', image: '/images/product-butterfly-box' },
-  { slug: 'thamboolam-bags', image: '/images/product-thamboolam-bags' },
+  { slug: 'most-loved', image: '/images/product-cactus-succulents' },
+  { slug: 'saplings-succulents', image: '/images/product-little-smiles' },
+  { slug: 'eco-essentials', image: '/images/product-thamboolam-bags' },
+  { slug: 'seed-ball-gifts', image: '/images/product-butterfly-box' },
 ] as const;
 
 const facts = ['Priced per piece', 'Customised with your names', 'Bulk orders welcome'];
 const bySlug = (slug: string) => products.find((p) => p.slug === slug);
 // The banner's featured gift (client, Nov 2026: Indoor Greenies, with its new photo).
-const featured = bySlug('indoor-greenies') ?? products[0];
+// The range is sold plant by plant, so the banner shows its lowest price.
+const greenies = products.filter((p) => 'range' in p && p.range === 'Indoor Greenies');
+const featured = {
+  name: 'Indoor Greenies',
+  category: 'saplings-succulents',
+  image: '/images/product-indoor-greenies',
+  price: Math.min(...greenies.map((p) => p.price ?? Infinity)),
+};
 // Two single gifts that follow the kinds of gift in the cards below the banner
 // (client, Nov 2026), each with its own 16:10 picture (<image>-wide.webp).
 const picks = ['single-seed-ball', 'diy-grow-kit'].map(bySlug).filter((p) => p != null);
@@ -30,17 +40,16 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 
 type Product = (typeof products)[number];
 const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`;
-const priceLine = (p: Product) =>
-  [p.price == null ? 'Price on request' : `${'priceFrom' in p && p.priceFrom ? 'from ' : ''}${rupees(p.price)} each`, 'moq' in p && p.moq ? `minimum ${p.moq}` : '']
-    .filter(Boolean)
-    .join(' · ');
+const rangeOf = (p: Product) => ('range' in p && p.range ? p.range : null);
+const fullName = (p: Product) => (rangeOf(p) ? `${rangeOf(p)}: ${p.name}` : p.name);
 const quoteMessage = (p: Product) =>
-  `Hi Laughing Earth! I'd like a quote for "${p.name}"${p.price == null ? '' : ` (${'priceFrom' in p && p.priceFrom ? 'from ' : ''}${rupees(p.price)} each)`}. Quantity: ___ Event date: ___`;
+  `Hi Laughing Earth! I'd like a quote for "${fullName(p)}"${p.price == null ? '' : ` (${'priceFrom' in p && p.priceFrom ? 'from ' : ''}${rupees(p.price)} each)`}. Quantity: ___ Event date: ___`;
 
 // A gift sold in several sizes (the thamboolam bag) is one card with a size menu.
 // Its quote message names the chosen size; sizes.ts fills {size} and {price} in.
 const sizesOf = (p: Product) => ('sizes' in p && p.sizes ? p.sizes : null);
-const sizeQuote = (p: Product) => `Hi Laughing Earth! I'd like a quote for "${p.name}", size {size} ({price} each). Quantity: ___ Event date: ___`;
+const perPiece = (p: Product) => ('gst' in p && p.gst ? ' + GST each' : ' each');
+const sizeQuote = (p: Product) => `Hi Laughing Earth! I'd like a quote for "${p.name}", size {size} ({price}${perPiece(p)}). Quantity: ___ Event date: ___`;
 const firstSizeQuote = (p: Product) => {
   const s = sizesOf(p)![0];
   return sizeQuote(p).replace('{size}', s.label).replace('{price}', rupees(s.price));
@@ -49,7 +58,7 @@ const firstSizeQuote = (p: Product) => {
 const bulk = [
   { icon: 'boxes', title: 'Minimum order', text: 'From 25 pieces for plants and saplings, 50 to 100 for seeded gifts. Each gift lists its own.' },
   { icon: 'pen', title: 'Customisation', text: 'Names, dates and logos printed on bags, cards and tags.' },
-  { icon: 'clock', title: 'Lead time', text: '15 to 20 days for bulk orders.' },
+  { icon: 'clock', title: 'Lead time', text: 'Please order 7 to 10 days before your event.' },
   { icon: 'truck', title: 'Delivery', text: 'Across Chennai. Other areas <mark class="tbc">to confirm</mark>.' },
 ] as const;
 
@@ -64,7 +73,7 @@ const faqs = [
   },
   {
     q: 'How early should we place the order?',
-    a: '<p>Bulk orders take 15 to 20 days, so please place yours at least 15 to 20 days before your event. That keeps the plants fresh and leaves time to check the printing.</p>',
+    a: '<p>Please place your order 7 to 10 days before your event. That keeps the plants fresh and leaves time to check the printing.</p>',
   },
   {
     q: 'Do you deliver to the venue?',
@@ -91,7 +100,7 @@ const faqs = [
     </button>
     <div class="g-wrap g-hero__inner">
       <p class="g-label g-eyebrow">Return gifts · Chennai</p>
-      <h1 id="gifts-hero-title" class="g-h1">Return gifts that keep on growing</h1>
+      <h1 id="gifts-hero-title" class="g-h1">Let Love Grow</h1>
       <div class="g-hero__cta">
         <ArrowButton href="#catalogue">Browse the gifts</ArrowButton>
         <a class="g-textlink" href={whatsappLink(WHATSAPP_MESSAGES.gifts)} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-event-label="gifts_hero">Get a quote on WhatsApp</a>
@@ -111,7 +120,7 @@ const faqs = [
           <span>
             <span class="g-label">Featured gift</span>
             <strong>{featured.name}</strong>
-            <small>{priceLine(featured)}</small>
+            <small>from {rupees(featured.price)} each</small>
           </span>
           <span class="abtn__arw" aria-hidden="true"><Icon name="arrow-right" size={15} /></span>
         </a>
@@ -181,7 +190,7 @@ const faqs = [
       {
         [0, 1].map(() => (
           <div class="g-strip__group">
-            {['Seeded return gifts', 'Saplings and plants', 'Thamboolam bags', 'Plants in jute', 'Made in Chennai'].map((word) => (
+            {['Saplings and succulents', 'Eco essentials', 'Seed ball gifts', 'Thamboolam bags', 'Made in Chennai'].map((word) => (
               <span class="g-strip__item">
                 {word}
                 <Icon name="leaf" size={22} />
@@ -218,7 +227,7 @@ const faqs = [
           products.map((p) => {
             const sizes = sizesOf(p);
             return (
-            <li class="g-product" data-category={p.category}>
+            <li class="g-product" data-category={filtersOf(p).join(' ')}>
               <article class="g-product__card" data-size-card={sizes ? '' : undefined} data-quote-template={sizes ? sizeQuote(p) : undefined}>
                 <div class="g-product__media">
                   <img
@@ -233,7 +242,7 @@ const faqs = [
                   />
                 </div>
                 <div class="g-product__body">
-                  <p class="g-label g-product__cat">{categoryName[p.category]}</p>
+                  <p class="g-label g-product__cat">{rangeOf(p) ?? categoryName[p.category]}</p>
                   <h3 class="g-product__name">{p.name}</h3>
                   <p class="g-product__desc">{p.description}</p>
                   {sizes && (
@@ -262,7 +271,7 @@ const faqs = [
                             <span class="sr-only">Price: </span>
                             <span data-size-price>{rupees(p.price)}</span>
                           </span>
-                          <span class="g-product__unit"> each</span>
+                          <span class="g-product__unit">{perPiece(p)}</span>
                           {'mrp' in p && p.mrp && p.mrp > p.price && (
                             <s class="g-product__unit">
                               {' '}
@@ -369,5 +378,5 @@ const faqs = [
     </div>
   </section>
 
-  <QuoteBuilder slot="after" gifts={categories.map((c) => c.name)} />
+  <QuoteBuilder slot="after" gifts={categories.filter((c) => c.slug !== 'most-loved').map((c) => c.name)} />
 </GiftsLayout>

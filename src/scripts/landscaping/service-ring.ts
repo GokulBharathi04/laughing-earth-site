@@ -10,7 +10,7 @@
 // click the front card to zoom it into a details panel, arrow keys, a live
 // label, reduced motion. Without JavaScript the cards stay a plain row.
 import gsap from 'gsap';
-import { whatsappLink } from '../../config/site';
+import { landscapingWhatsappLink } from '../../config/site';
 
 // The page's own curves (chapters.ts): its glide ease for a deliberate turn,
 // its settle ease when a drag lets go, so the ring moves like the page does.
@@ -533,7 +533,7 @@ export function init() {
       fields.list.replaceChildren(
         ...Array.from(src.querySelectorAll('li')).map((li) => Object.assign(document.createElement('li'), { textContent: li.textContent })),
       );
-      fields.cta.href = whatsappLink(`Hi Laughing Earth! I'd like a quote for ${names[k].toLowerCase()}.`);
+      fields.cta.href = landscapingWhatsappLink(`Hi Laughing Earth! I'd like a quote for ${names[k].toLowerCase()}.`);
       slider.load(k);
       shownFor = k;
     };

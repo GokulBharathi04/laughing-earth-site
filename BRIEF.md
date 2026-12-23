@@ -96,10 +96,13 @@ More products will be added later via `data/products.json`.
 
 **Client updates, 18 Nov 2026:** the four thamboolam bags are now one product with a size choice: 8.8×6×3 ₹45, 8.8×10.5×3 ₹50, 10.5×12×4 ₹60, 12×14×4 ₹70 (no MRP). The Return Gifts side is named **Laughing Earth Eco Favours**. Lead time for bulk orders: 15 to 20 days.
 
+**Client updates, 23 Dec 2026:** Return Gifts banner headline is "Let Love Grow". Categories, prices and minimums follow the client's Eco Favours catalogue: The Most Loved, Saplings and Succulents, Eco Essentials, Seed Ball Gifts. Indoor Greenies is six gifts (snake plant ₹200, aglaonema ₹350, pothos ₹150, jade, cactus & succulents and syngonium ₹120). DIY Grow Kit ₹75, minimum 25. Thamboolam bags come in six sizes at ₹45, 58, 70, 80, 95 and 100, plus GST. Order lead time is now 7 to 10 days before the event (replaces 15 to 20). `data/products.json` is the live list. The whole site uses the client's new logo. Landscaping has a new banner film and seventh service, Wall cladding – natural stone.
+
 ### Business details
 
 - **Address:** 8B, Sastha Nagar Annex, opposite Thathan Kuppam lake, Rajiv Gandhi Nagar, Villivakkam, Chennai, Tamil Nadu 600049
-- **Call / WhatsApp:** +91 86681 96940 (wa.me/918668196940)
+- **Call / WhatsApp, Landscaping:** +91 76958 14300 (wa.me/917695814300), from 23 Dec 2026
+- **Call / WhatsApp, Return Gifts and general:** +91 86681 96940 (wa.me/918668196940)
 - **Email:** info@laughingearth.in
 - **Instagram:** https://www.instagram.com/laughingearth_plantshop/
 - **Brand line:** "At Laughing Earth, we believe that plants have the power to bring joy, peace, and beauty to every space."
@@ -107,7 +110,7 @@ More products will be added later via `data/products.json`.
 
 ### Still to come from the client (use clearly named placeholders)
 
-Landscaping services and pricing, landscaping project photos (before/after), hero photos, full product catalogue and photos, bulk-order rules (minimum quantity, delivery areas; lead time now confirmed as 15 to 20 days), customer reviews, final logo files.
+Landscaping services and pricing, landscaping project photos (before/after), hero photos, full product catalogue and photos, bulk-order rules (minimum quantity, delivery areas; lead time now confirmed as 7 to 10 days), customer reviews, final logo files.
 
 ## 5. Technical requirements
 

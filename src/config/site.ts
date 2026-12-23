@@ -9,6 +9,12 @@ export const SITE = {
   phoneDisplay: '+91 86681 96940',
   phoneHref: 'tel:+918668196940',
   whatsappNumber: '918668196940',
+  /** The Landscaping side has its own number (client, Dec 2026); Eco Favours keeps the one above. */
+  landscaping: {
+    phoneDisplay: '+91 76958 14300',
+    phoneHref: 'tel:+917695814300',
+    whatsappNumber: '917695814300',
+  },
   email: 'info@laughingearth.in',
   instagram: 'https://www.instagram.com/laughingearth_plantshop/',
   address: {
@@ -25,9 +31,12 @@ export const SITE = {
 export type Theme = 'landscaping' | 'gifts';
 
 /** Click-to-chat link with a URL-encoded, pre-filled message. */
-export function whatsappLink(message: string): string {
-  return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export function whatsappLink(message: string, number: string = SITE.whatsappNumber): string {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
+
+/** The same, to the Landscaping side's own number. */
+export const landscapingWhatsappLink = (message: string) => whatsappLink(message, SITE.landscaping.whatsappNumber);
 
 export const WHATSAPP_MESSAGES = {
   general: "Hi Laughing Earth! I'd like to know more about your landscaping and return gifts.",

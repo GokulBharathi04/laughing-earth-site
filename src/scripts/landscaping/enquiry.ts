@@ -1,6 +1,6 @@
 // Landscaping enquiry form: posts to Formspree in the background and reports
 // the result in a live region. Without JS the form still posts natively.
-import { FORMSPREE_ENDPOINT, whatsappLink } from '../../config/site';
+import { FORMSPREE_ENDPOINT, landscapingWhatsappLink } from '../../config/site';
 
 export interface Enquiry {
   name: string;
@@ -38,7 +38,7 @@ type Status = { tone: 'ok' | 'error'; text: string; whatsapp?: string };
  *  - word it differently for "not configured" (our fault) vs a network drop (retry)
  */
 export function onSendFailed(enquiry: Enquiry, reason: 'not-configured' | 'network' | 'rejected'): Status {
-  const whatsapp = whatsappLink(composeEnquiryMessage(enquiry));
+  const whatsapp = landscapingWhatsappLink(composeEnquiryMessage(enquiry));
   return {
     tone: 'error',
     text:
