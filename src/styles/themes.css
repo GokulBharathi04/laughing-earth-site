@@ -8,84 +8,82 @@
  *   ink/beige 10.7 · chocolate/beige 6.0 · cream/chocolate 8.4 · ink/peach 9.4
  *   cream/forest 7.9 · cream/teal 5.2 · ink/sage 5.9 · peach/forest 5.3
  *   peach/chocolate 5.7
- *   Landscaping (fern + mist + mint): text/fern 12.9 · mint/fern 9.7 · fern/mint 9.7
- *   text/mist 13.8 · leaf/mist 7.0 · jade/mist 5.3 · mist/fern 13.3
+ *   Landscaping (soil + night + amber): glow/soil 13.3 · amber/soil 9.4 · ink/amber 10.3
+ *   Paper tone: ink/cream 13.9 · forest/cream 7.9 · chocolate/cream 8.4
  * Tan (2.4 on beige) and sage (2.4 under cream) are never used for text.
  */
 
-/* ---------- Landscaping: deep plum with a pistachio accent, under glass ---------- */
-/* Dark fern grounds (never black) carry frosted-glass panels and glossy
-   mint spheres; mint is the one bright accent. */
+/* ---------- Landscaping: dusk browns and amber, as on the Landscaping page ---------- */
 [data-theme='landscaping'] {
-  /* Road-sign condensed display with its normal-width sibling for text */
-  --font-heading: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
-  --font-body: 'Barlow', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --weight-heading: 700;
-  --line-height-heading: 0.92;
+  --weight-heading: 400;
 
-  /* base — deep fern, the predominant ground */
-  --base-bg: var(--plum);
-  --base-text: var(--plum-text);
-  --base-heading: var(--plum-heading);
-  --base-muted: var(--plum-muted);
-  --base-link: var(--pistachio);
-  --base-btn-bg: var(--pistachio);
-  --base-btn-text: var(--plum);
-  --base-card-bg: var(--plum-soft);
-  --base-card-text: var(--plum-text);
-  --base-card-heading: var(--plum-heading);
-  --base-border: color-mix(in srgb, var(--plum-text) 20%, transparent);
-  --base-icon: var(--pistachio);
-  --base-focus: var(--pistachio);
+  /* base: soil brown */
+  --base-bg: var(--soil);
+  --base-text: var(--glow);
+  --base-heading: var(--glow);
+  --base-muted: color-mix(in srgb, var(--glow) 84%, var(--soil));
+  --base-link: var(--amber);
+  --base-btn-bg: var(--amber);
+  --base-btn-text: var(--ink);
+  --base-card-bg: var(--soil-raised);
+  --base-card-text: var(--glow);
+  --base-card-heading: var(--glow);
+  --base-border: color-mix(in srgb, var(--glow) 20%, transparent);
+  --base-icon: var(--amber);
+  --base-focus: var(--amber);
 
-  /* alt — raised fern: still dark, so the glass panels read */
-  --alt-bg: var(--plum-raised);
-  --alt-text: var(--plum-text);
-  --alt-heading: var(--plum-heading);
-  --alt-muted: var(--plum-muted);
-  --alt-link: var(--pistachio);
-  --alt-btn-bg: var(--pistachio);
-  --alt-btn-text: var(--plum);
-  --alt-card-bg: var(--plum-soft);
-  --alt-card-text: var(--plum-text);
-  --alt-card-heading: var(--plum-heading);
-  --alt-border: color-mix(in srgb, var(--plum-text) 20%, transparent);
-  --alt-icon: var(--pistachio);
-  --alt-focus: var(--pistachio);
+  /* alt: a lighter soil */
+  --alt-bg: var(--soil-raised);
+  --alt-text: var(--glow);
+  --alt-heading: var(--glow);
+  --alt-muted: color-mix(in srgb, var(--glow) 84%, var(--soil));
+  --alt-link: var(--amber);
+  --alt-btn-bg: var(--amber);
+  --alt-btn-text: var(--ink);
+  --alt-card-bg: var(--soil);
+  --alt-card-text: var(--glow);
+  --alt-card-heading: var(--glow);
+  --alt-border: color-mix(in srgb, var(--glow) 22%, transparent);
+  --alt-icon: var(--amber);
+  --alt-focus: var(--amber);
 
-  /* deep — darkest fern (hero band, footer) */
-  --deep-bg: var(--plum-deep);
-  --deep-text: var(--plum-text);
-  --deep-heading: var(--plum-heading);
-  --deep-muted: var(--plum-muted);
-  --deep-link: var(--pistachio);
-  --deep-btn-bg: var(--pistachio);
-  --deep-btn-text: var(--plum);
-  --deep-card-bg: var(--plum);
-  --deep-card-text: var(--plum-text);
-  --deep-card-heading: var(--plum-heading);
-  --deep-border: color-mix(in srgb, var(--plum-text) 18%, transparent);
-  --deep-icon: var(--pistachio);
-  --deep-focus: var(--pistachio);
+  /* deep: night (footer, photo shades) */
+  --deep-bg: var(--night);
+  --deep-text: var(--glow);
+  --deep-heading: var(--glow);
+  --deep-muted: color-mix(in srgb, var(--glow) 84%, var(--soil));
+  --deep-link: var(--amber);
+  --deep-btn-bg: var(--amber);
+  --deep-btn-text: var(--ink);
+  --deep-card-bg: var(--soil);
+  --deep-card-text: var(--glow);
+  --deep-card-heading: var(--glow);
+  --deep-border: color-mix(in srgb, var(--glow) 18%, transparent);
+  --deep-icon: var(--amber);
+  --deep-focus: var(--amber);
 
   /* chrome */
-  --header-bg: var(--plum);
-  --header-text: var(--plum-text);
-  --header-border: color-mix(in srgb, var(--plum-text) 14%, transparent);
-  --switch-track: var(--plum-soft);
-  --switch-text: var(--plum-text);
-  --switch-active-bg: var(--pistachio);
-  --switch-active-text: var(--plum);
-  --wa-bg: var(--pistachio);
-  --wa-icon: var(--plum);
-  --wa-ring: var(--plum);
+  --header-bg: var(--night);
+  --header-text: var(--glow);
+  --header-border: color-mix(in srgb, var(--glow) 14%, transparent);
+  --switch-track: var(--soil-raised);
+  --switch-text: var(--glow);
+  --switch-active-bg: var(--glow);
+  --switch-active-text: var(--ink);
+  --wa-bg: var(--amber);
+  --wa-icon: var(--ink);
+  --wa-ring: var(--night);
 
-  /* decorative leaves: fern greens with a mint accent */
-  --leaf-1: var(--jade);
-  --leaf-2: var(--plum-soft);
-  --leaf-3: color-mix(in srgb, var(--jade) 55%, var(--mist));
-  --leaf-accent: var(--pistachio);
-  --leaf-vein: color-mix(in srgb, var(--mist) 45%, transparent);
+  /* decorative leaves */
+  --leaf-1: var(--sage);
+  --leaf-2: var(--soil-raised);
+  --leaf-3: color-mix(in srgb, var(--sage) 55%, var(--glow));
+  --leaf-accent: var(--amber);
+  --leaf-vein: color-mix(in srgb, var(--glow) 45%, transparent);
+
+  /* paper: accents for long reading on cream */
+  --paper-heading: var(--chocolate);
+  --paper-accent: var(--chocolate);
 }
 
 /* shadcn/ui token layer for Landscaping (the "template base"): the same
@@ -105,12 +103,12 @@
 [data-theme='landscaping'] [data-tone] {
   --background: var(--bg);
   --foreground: var(--text);
-  --card: rgb(32 14 36 / 0.8);
+  --card: color-mix(in srgb, var(--night) 80%, transparent);
   --card-foreground: var(--text);
   --primary: var(--btn-bg);
   --primary-foreground: var(--btn-text);
   --muted-foreground: var(--muted);
-  --accent: rgb(185 220 127 / 0.1);
+  --accent: color-mix(in srgb, var(--amber) 10%, transparent);
   --border: rgb(255 255 255 / 0.12);
   --input: rgb(255 255 255 / 0.2);
   --ring: var(--focus);
@@ -181,6 +179,10 @@
   --leaf-3: color-mix(in srgb, var(--sage) 60%, var(--cream));
   --leaf-accent: var(--tan);
   --leaf-vein: color-mix(in srgb, var(--cream) 45%, transparent);
+
+  /* paper: accents for long reading on cream */
+  --paper-heading: var(--forest);
+  --paper-accent: var(--forest);
 }
 
 /* ---------- Tone mapping → semantic variables ---------- */
@@ -231,6 +233,23 @@
   --border: var(--deep-border);
   --icon: var(--deep-icon);
   --focus: var(--deep-focus);
+}
+
+/* Light ground for long text and forms, the same cream on both themes */
+[data-tone='paper'] {
+  --bg: var(--cream);
+  --text: var(--ink);
+  --heading: var(--paper-heading);
+  --muted: color-mix(in srgb, var(--ink) 78%, var(--cream));
+  --link: var(--paper-accent);
+  --btn-bg: var(--paper-accent);
+  --btn-text: var(--cream);
+  --card-bg: color-mix(in srgb, var(--cream) 82%, var(--beige));
+  --card-text: var(--ink);
+  --card-heading: var(--paper-heading);
+  --border: color-mix(in srgb, var(--ink) 50%, var(--cream));
+  --icon: var(--paper-accent);
+  --focus: var(--paper-accent);
 }
 
 /*

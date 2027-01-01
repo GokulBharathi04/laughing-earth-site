@@ -83,6 +83,11 @@ button {
 }
 
 /* ---------- Typography ---------- */
+/* Same heading weight as the Return Gifts page; the Landscaping theme sets its own */
+body {
+  --weight-heading: 500;
+}
+
 h1,
 h2,
 h3,

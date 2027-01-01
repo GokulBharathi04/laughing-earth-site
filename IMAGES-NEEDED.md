@@ -37,6 +37,15 @@ after the three kinds of gift: `product-single-seed-ball-wide.webp` and
 `product-diy-grow-kit-wide.webp` (16:10, 960 x 600, cut from the same photos).
 | `product-aesthetic-seed-paper-wedding-card.webp` | Aesthetic seed-paper wedding card | Still an illustrated placeholder: seed-paper card, seeds visible |
 
+### About page
+
+| File | Where it's used | Source now |
+| --- | --- | --- |
+| `about-gifts-aglaonema.webp` (+ `-720`) | Banner, gifts half | **Client photo**: Eco Favours/Indoor Greenies photos/In the catalogue/02 Aglaonema.jpg |
+
+The landscaping half and the forest photo reuse `land-studio/svc-hardscape-design-g2` and
+`land-studio/svc-miyawaki-butterfly-g1`.
+
 ### Videos (Return Gifts page)
 
 These are **stock clips from Mixkit** (free licence, commercial website use allowed), standing in

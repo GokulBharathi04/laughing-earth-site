@@ -116,7 +116,7 @@ Landscaping services and pricing, landscaping project photos (before/after), her
 
 - **Stack:** Astro with static output; no backend, no database
 - **Products:** `data/products.json` (name, slug, category, price, mrp, image, description); catalogue renders from it and filters by category client-side
-- **Enquiries:** WhatsApp click-to-chat links `https://wa.me/918668196940?text=...` with a pre-filled message naming the product or service; forms via Formspree (endpoint as a placeholder constant)
+- **Enquiries:** WhatsApp click-to-chat links `https://wa.me/918668196940?text=...` with a pre-filled message naming the product or service; forms open WhatsApp with the answers filled in, to the number of the side chosen (Jan 2027; replaces Formspree)
 - **SEO:** unique title and meta description per page; one H1 per page; clean URLs; Open Graph tags; `LocalBusiness` JSON-LD with the Villivakkam address; `sitemap.xml`; `robots.txt`; descriptive alt text
 - **Target keywords:** landscaping services Chennai, garden designer Chennai, seeded return gifts Chennai, seed paper wedding invitation Chennai, thamboolam bags Chennai, eco-friendly return gifts
 - **Performance:** WebP/AVIF images, lazy-loaded, responsive sizes; Lighthouse mobile 90+ for performance, accessibility and SEO
@@ -129,7 +129,7 @@ Landscaping services and pricing, landscaping project photos (before/after), her
 
 - [ ] Split screen works with mouse, touch and keyboard; mobile stacks cleanly
 - [ ] Every WhatsApp button opens chat with the right pre-filled message
-- [ ] Forms post to the configured endpoint
+- [ ] Forms open WhatsApp with the right number and message
 - [ ] Prices match `data/products.json`; no conflicting coupon codes
 - [ ] No placeholder text left before launch (placeholder images listed in `IMAGES-NEEDED.md`)
 - [ ] Text readable on dark backgrounds; nothing under 16px body

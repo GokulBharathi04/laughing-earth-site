@@ -1,20 +1,425 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
-import { SITE, WHATSAPP_MESSAGES } from '../config/site';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import { withBase } from '../lib/url';
+import { NAV, SITE, whatsappLink, WHATSAPP_MESSAGES } from '../config/site';
+
+// The two businesses run down the page as two columns: the tagline is the
+// headline, one sentence over each photo, and each column carries on into what
+// that side does. The story, adapted from the client's earlier About page, follows.
+const img = (file: string) => withBase(`/images/${file}`);
+const a = SITE.address;
+
+// The seven services on the Landscaping page, in the same order.
+const services = [
+  'Landscape design',
+  'Hardscape design',
+  'Landscape maintenance',
+  'Gardening services',
+  'Miyawaki and butterfly gardens',
+  'Automated water irrigation',
+  'Natural stone wall cladding',
+];
+// Kinds of gift from data/products.json, in everyday words.
+const giftKinds = [
+  'Flowering saplings',
+  'Succulents wrapped in jute',
+  'Indoor plants in gift carriers',
+  'Seed balls in potlis and boxes',
+  'Seed pens and pencils',
+  'DIY grow kits',
+  'Thamboolam bags',
+];
+
+const green = [
+  {
+    title: 'Bags with a second life',
+    text: 'Our thamboolam bags are made from recycled plastic bottles, and made to be used again.',
+  },
+  {
+    title: 'Gifts you can plant',
+    text: 'Seed balls, and pens and pencils with seeds in the end, go into the soil after the celebration.',
+  },
+  {
+    title: 'Room for birds and butterflies',
+    text: 'Miyawaki mini-forests use dense native planting, and butterfly gardens are filled with nectar-rich flowers.',
+  },
+  {
+    title: 'Less wasted water',
+    text: 'Drip lines, sprinklers and automatic timers give plants the right amount of water at the right time.',
+  },
+];
 ---
 
 <BaseLayout
   title="About Laughing Earth"
-  description="The story behind Laughing Earth, Villivakkam, Chennai: landscaping and eco-friendly return gifts with one green mission."
+  description="Laughing Earth is a Chennai business with two sides: a landscaping studio that designs and cares for gardens, and Eco Favours, green return gifts for celebrations."
   theme="landscaping"
   whatsappMessage={WHATSAPP_MESSAGES.general}
 >
-  <PagePlaceholder
-    eyebrow="About us"
-    title="About Laughing Earth"
-    lead={SITE.brandLine}
-    phase="Phase 4"
-    whatsappMessage={WHATSAPP_MESSAGES.general}
-  />
+  <div class="sides">
+    <div class="sides__photo sides__photo--land" data-theme="landscaping" data-tone="deep">
+      <img
+        src={img('land-studio/svc-hardscape-design-g2-1200.webp')}
+        srcset={`${img('land-studio/svc-hardscape-design-g2-720.webp')} 720w, ${img('land-studio/svc-hardscape-design-g2-1200.webp')} 1200w`}
+        sizes="(min-width: 768px) 75vw, 150vw"
+        width="1200"
+        height="800"
+        alt="Pale stone pavers laid in grass along a planted driveway"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="sides__photo sides__photo--gifts" data-theme="gifts" data-tone="deep">
+      <img
+        src={img('about-gifts-aglaonema.webp')}
+        srcset={`${img('about-gifts-aglaonema-720.webp')} 720w, ${img('about-gifts-aglaonema.webp')} 1086w`}
+        sizes="(min-width: 768px) 50vw, 100vw"
+        width="1086"
+        height="1448"
+        alt="A pink aglaonema in a white Laughing Earth gift carrier, tied with a thank-you tag"
+      />
+    </div>
+
+    <h1 class="sides__title">
+      <span class="sides__line sides__line--land">Gardens that grow.</span>
+      {' '}
+      <span class="sides__line sides__line--gifts">Gifts that grow.</span>
+    </h1>
+
+    <section class="sides__panel sides__panel--land" data-theme="landscaping" aria-labelledby="about-land">
+      <h2 id="about-land">Landscaping Studio</h2>
+      <p>
+        We design, build and look after gardens, terraces and green spaces for homes and offices across Chennai. Every
+        project starts with a site visit and a written quote.
+      </p>
+      <ul role="list">{services.map((s) => <li>{s}</li>)}</ul>
+      <Button href={NAV.landscaping.href}>See our landscaping</Button>
+    </section>
+
+    <section class="sides__panel sides__panel--gifts" data-theme="gifts" aria-labelledby="about-gifts">
+      <h2 id="about-gifts">Eco Favours</h2>
+      <p>
+        We make green return gifts for weddings, housewarmings and every celebration in between, customised with your
+        names and priced per piece.
+      </p>
+      <ul role="list">{giftKinds.map((g) => <li>{g}</li>)}</ul>
+      <Button href={NAV.gifts.href}>Browse the gifts</Button>
+    </section>
+  </div>
+
+  <Section tone="paper" labelledby="about-story" reveal={false}>
+    <div class="story">
+      <h2 id="about-story">It began with a love of plants</h2>
+      <div class="story__text">
+        <p>
+          Laughing Earth started in Chennai as a small passion project: a love for nature, and a wish to bring some of it
+          back into city life. With the support of our local community, it grew into a business.
+        </p>
+        <p>
+          We still believe what we believed then. Plants are more than decoration. They are living companions, with the
+          power to bring joy, peace and beauty to every space.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="base" labelledby="about-green" reveal={false}>
+    <div class="green">
+      <img
+        class="green__photo"
+        src={img('land-studio/svc-miyawaki-butterfly-g1-1200.webp')}
+        srcset={`${img('land-studio/svc-miyawaki-butterfly-g1-720.webp')} 720w, ${img('land-studio/svc-miyawaki-butterfly-g1-1200.webp')} 1200w`}
+        sizes="(min-width: 960px) 45vw, 100vw"
+        width="1200"
+        height="801"
+        alt="A dense young Miyawaki forest of native trees over mulched ground"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="green__copy">
+        <h2 id="about-green">Sustainability is at the heart of what we do</h2>
+        <dl>
+          {
+            green.map((g) => (
+              <div>
+                <dt>{g.title}</dt>
+                <dd>{g.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="alt" labelledby="about-visit" reveal={false}>
+    <div class="visit">
+      <div>
+        <h2 id="about-visit">Find us in Villivakkam</h2>
+        <p class="lead">{a.street}, {a.locality}, {a.city} {a.postalCode}</p>
+      </div>
+      <div class="visit__actions">
+        <Button href={NAV.contact.href}>Contact us</Button>
+        <Button
+          href={whatsappLink(WHATSAPP_MESSAGES.general)}
+          variant="outline"
+          icon="whatsapp"
+          iconPosition="start"
+          external
+          data-event="whatsapp_click"
+          data-event-label="about_visit"
+        >
+          Chat on WhatsApp
+        </Button>
+      </div>
+    </div>
+  </Section>
 </BaseLayout>
+
+<style>
+  /* ---------- Two sides ---------- */
+  /* Phones: photo, sentence and details of one side, then of the other.
+     From 768px: two columns. The h1 covers the whole grid and hands its rows
+     and columns down (subgrid), so each sentence sits on its own photo while
+     staying one heading for screen readers. */
+  .sides {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(52svh, auto) auto minmax(52svh, auto) auto;
+  }
+
+  .sides__photo {
+    position: relative;
+    grid-column: 1;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .sides__photo--land {
+    grid-row: 1;
+  }
+
+  .sides__photo--gifts {
+    grid-row: 3;
+  }
+
+  .sides__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Low enough that the sentence sits below the name on the carrier */
+  .sides__photo--gifts img {
+    object-position: 50% 100%;
+  }
+
+  /* Gives the sentence a dark ground whatever the photo shows behind it */
+  .sides__photo::after {
+    content: '';
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--bg) 94%, transparent),
+      color-mix(in srgb, var(--bg) 78%, transparent) 38%,
+      transparent
+    );
+  }
+
+  .sides__title {
+    z-index: 1;
+    display: grid;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    grid-template-rows: subgrid;
+    grid-template-columns: subgrid;
+    font-size: clamp(2.125rem, 10vw, 3.25rem);
+    letter-spacing: -0.03em;
+    color: var(--glow);
+    pointer-events: none;
+  }
+
+  .sides__line {
+    align-self: end;
+    padding: var(--space-6) var(--gutter);
+  }
+
+  .sides__line--land {
+    grid-row: 1;
+  }
+
+  .sides__line--gifts {
+    grid-row: 3;
+  }
+
+  .sides__panel {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-5);
+    grid-column: 1;
+    padding: var(--space-7) var(--gutter) var(--space-8);
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .sides__panel--land {
+    grid-row: 2;
+  }
+
+  .sides__panel--gifts {
+    grid-row: 4;
+  }
+
+  .sides__panel h2 {
+    font-size: var(--text-h3);
+  }
+
+  .sides__panel p {
+    max-width: 52ch;
+  }
+
+  .sides__panel ul {
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+  }
+
+  .sides__panel li + li {
+    margin-top: var(--space-1);
+  }
+
+  @media (min-width: 768px) {
+    .sides {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: minmax(min(68svh, 44rem), auto) auto;
+    }
+
+    /* Sized so each sentence stays on one line in its half */
+    .sides__title {
+      font-size: clamp(2.125rem, 0.25rem + 3.9vw, 3.875rem);
+    }
+
+    .sides__photo--gifts,
+    .sides__line--gifts {
+      grid-row: 1;
+      grid-column: 2;
+    }
+
+    .sides__panel--gifts {
+      grid-row: 2;
+      grid-column: 2;
+    }
+
+    /* The outer edges line up with the page container */
+    .sides__line--land,
+    .sides__panel--land {
+      padding-left: max(var(--gutter), (100vw - var(--container)) / 2);
+    }
+
+    .sides__line--gifts,
+    .sides__panel--gifts {
+      padding-left: var(--space-7);
+      padding-right: max(var(--gutter), (100vw - var(--container)) / 2);
+    }
+
+    .sides__panel {
+      /* The button sits on the same line in both columns */
+      grid-template-rows: auto auto 1fr auto;
+    }
+  }
+
+  /* ---------- Story ---------- */
+  .story {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .story__text {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 58ch;
+    font-size: var(--text-18);
+  }
+
+  /* ---------- Sustainability ---------- */
+  .green {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .green__photo {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius-image);
+  }
+
+  .green dl {
+    display: grid;
+    gap: var(--space-5) var(--space-6);
+    margin-top: var(--space-6);
+  }
+
+  .green dt {
+    font-weight: var(--weight-semibold);
+    color: var(--heading);
+  }
+
+  .green dd {
+    margin-top: var(--space-1);
+    color: var(--muted);
+  }
+
+  @media (min-width: 560px) {
+    .green dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .story {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-8);
+    }
+
+    .green {
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      gap: var(--space-8);
+    }
+
+    .green__photo {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+  }
+
+  /* ---------- Visit ---------- */
+  .visit {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .visit .lead {
+    margin-top: var(--space-4);
+    max-width: 44ch;
+  }
+
+  .visit__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 960px) {
+    .visit {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+</style>

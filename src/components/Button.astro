@@ -24,6 +24,7 @@ const {
   iconPosition = 'end',
   external = false,
   as,
+  type = 'button', // type="submit" for a form's send button
   class: className,
   ...rest
 } = Astro.props;
@@ -46,7 +47,7 @@ const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' 
       {icon && iconPosition === 'end' && <Icon name={icon} size={20} class="btn__icon-end" />}
     </span>
   ) : (
-    <button type="button" class:list={classes} {...rest}>
+    <button type={type} class:list={classes} {...rest}>
       {icon && iconPosition === 'start' && <Icon name={icon} size={20} />}
       <span><slot /></span>
       {icon && iconPosition === 'end' && <Icon name={icon} size={20} class="btn__icon-end" />}
@@ -74,6 +75,11 @@ const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' 
       transform var(--duration-fast) var(--ease-out),
       box-shadow var(--duration-fast) var(--ease-out),
       background-color var(--duration-fast) var(--ease-out);
+  }
+
+  /* A tight button wraps or trims its padding, never its icon */
+  .btn :global(svg) {
+    flex: none;
   }
 
   .btn--lg {

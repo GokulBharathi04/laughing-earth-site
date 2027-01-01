@@ -49,7 +49,7 @@
   --mist-ink: #16241d;
   --mist-muted: #3f5a4c;
 
-  /* Landscaping palette, current (client reference, Nov 2026): deep plum / aubergine
+  /* Landscaping palette, previous (client reference, Nov 2026): deep plum / aubergine
      with a pistachio accent. Plum values sampled from the client's sample screenshot;
      pistachio replaces its marigold (complement of plum, echoes the lawns in the photos).
      Contrast: text/plum 12.1 · muted/plum 7.0 · pistachio/plum 9.5 · pistachio/card 8.1
@@ -63,6 +63,15 @@
   --plum-muted: #bcaec4;
   --pistachio: #b9dc7f;
   --pistachio-pale: #dcefc0;
+
+  /* Landscaping palette, current: sampled from the hero film, the same values as
+     .land in landscape.css. Shared pages (About, policies) read them via themes.css.
+     Contrast: glow/soil 13.3 · amber/soil 9.4 · glow/night 16.1 · ink/amber 10.3 */
+  --night: #15140e;
+  --soil: #2c241c;
+  --soil-raised: #3b3025;
+  --glow: #f8efda;
+  --amber: #ecc58c;
 
   /* Derived shades (mixed only from palette colours) */
   --forest-deep: color-mix(in srgb, var(--forest) 78%, var(--ink));

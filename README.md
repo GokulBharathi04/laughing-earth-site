@@ -21,6 +21,7 @@ npm run preview  # serve the built site
 - `src/components/`: Header, Footer, WhatsAppButton, Button, Section, Card, Logo, Leaves, Icon
 - `src/config/site.ts`: business details, nav, policy links, WhatsApp link builder
 - `src/pages/`: routes
+- `src/policies/`: the text of the four policy pages, one Markdown file each
 - `public/.htaccess`: HTTPS and `www` redirects plus security headers for Hostinger (GitHub Pages ignores it)
 - `public/images/`: placeholder images, all listed in `IMAGES-NEEDED.md`
 - `data/products.json`: return gift categories and products (prices from the brief); the catalogue renders from it

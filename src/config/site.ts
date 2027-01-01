@@ -25,6 +25,12 @@ export const SITE = {
     postalCode: '600049',
     country: 'IN',
   },
+  /** The client's own Google Maps listing, "Laughing Earth - Plant shop" */
+  maps: {
+    embed:
+      'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15542.971654749037!2d80.1998953!3d13.1154662!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267a21a24990b%3A0x84501a87df0b7923!2sLaughing%20Earth%20-%20Plant%20shop!5e0!3m2!1sen!2sin',
+    link: 'https://www.google.com/maps?cid=9534149582008318243',
+  },
   credit: { name: 'Pick your Pixel', label: 'Designed & Developed by Pick your Pixel' },
 } as const;
 

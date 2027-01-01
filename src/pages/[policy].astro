@@ -1,28 +1,94 @@
 ---
+import type { MarkdownInstance } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
-import { POLICIES, WHATSAPP_MESSAGES } from '../config/site';
+import Section from '../components/Section.astro';
+import { POLICIES, SITE, WHATSAPP_MESSAGES } from '../config/site';
 
-// Policy pages so footer links resolve. Placeholder copy until the client
-// supplies final text (Phase 4).
-export function getStaticPaths() {
-  return POLICIES.map((p) => ({ params: { policy: p.slug }, props: { label: p.label } }));
+// Policy pages. The text lives in src/policies/<slug>.md, one file per page, so
+// it can be edited without touching code. Contact details are added here from
+// site.ts. Adapted from the client's earlier policies; wording needs their approval.
+interface Policy {
+  title: string;
+  description: string;
+  updated: string;
 }
 
-const { label } = Astro.props;
+export function getStaticPaths() {
+  const files = import.meta.glob<MarkdownInstance<Policy>>('../policies/*.md', { eager: true });
+  return POLICIES.map(({ slug }) => {
+    const file = files[`../policies/${slug}.md`];
+    if (!file) throw new Error(`Missing policy text: src/policies/${slug}.md`);
+    return { params: { policy: slug }, props: { file } };
+  });
+}
+
+interface Props {
+  file: MarkdownInstance<Policy>;
+}
+
+const { file } = Astro.props;
+const { title, description, updated } = file.frontmatter;
+const { Content } = file;
+const date = new Date(updated);
+const shownDate = date.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<BaseLayout
-  title={label}
-  description={`${label} for Laughing Earth, Villivakkam, Chennai.`}
-  theme="landscaping"
-  whatsappMessage={WHATSAPP_MESSAGES.general}
->
-  <PagePlaceholder
-    eyebrow="Policies"
-    title={label}
-    lead="Final policy text is to be supplied by Laughing Earth."
-    phase="Phase 4"
-    whatsappMessage={WHATSAPP_MESSAGES.general}
-  />
+<BaseLayout title={title} description={description} theme="landscaping" whatsappMessage={WHATSAPP_MESSAGES.general}>
+  <Section tone="paper" width="narrow" reveal={false}>
+    <article class="policy">
+      <h1>{title}</h1>
+      <p class="policy__date">Last updated <time datetime={date.toISOString().slice(0, 10)}>{shownDate}</time></p>
+      <div class="policy__text"><Content /></div>
+      <div class="policy__contact">
+        <h2>Questions?</h2>
+        <p>
+          Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, or call{' '}
+          <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a> for gifts and{' '}
+          <a href={SITE.landscaping.phoneHref}>{SITE.landscaping.phoneDisplay}</a> for landscaping.
+        </p>
+      </div>
+    </article>
+  </Section>
 </BaseLayout>
+
+<style>
+  .policy h1 {
+    font-size: var(--text-h2);
+  }
+
+  .policy__date {
+    margin-top: var(--space-3);
+    color: var(--muted);
+  }
+
+  .policy__text {
+    margin-top: var(--space-7);
+  }
+
+  /* The text comes from Markdown, so its elements need :global */
+  .policy__text :global(h2),
+  .policy__contact h2 {
+    margin-top: var(--space-7);
+    margin-bottom: var(--space-3);
+    font-size: var(--text-24);
+    line-height: 1.25;
+  }
+
+  .policy__text :global(p + p),
+  .policy__text :global(p + ul),
+  .policy__text :global(ul + p) {
+    margin-top: var(--space-4);
+  }
+
+  .policy__text :global(ul) {
+    padding-left: 1.25em;
+  }
+
+  .policy__text :global(li + li) {
+    margin-top: var(--space-2);
+  }
+
+  .policy__contact a {
+    white-space: nowrap;
+  }
+</style>

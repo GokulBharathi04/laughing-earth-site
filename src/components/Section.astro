@@ -1,8 +1,8 @@
 ---
-// Page band. Picks a tone of the current theme (base / alt / deep) and
+// Page band. Picks a tone of the current theme (base / alt / deep / paper) and
 // optionally adds the paper-grain texture and scroll reveal.
 interface Props {
-  tone?: 'base' | 'alt' | 'deep';
+  tone?: 'base' | 'alt' | 'deep' | 'paper';
   id?: string;
   width?: 'default' | 'narrow' | 'full';
   textured?: boolean;
@@ -16,7 +16,7 @@ const {
   tone = 'base',
   id,
   width = 'default',
-  textured = tone !== 'base',
+  textured = tone !== 'base' && tone !== 'paper',
   reveal = true,
   as: Tag = 'section',
   labelledby,

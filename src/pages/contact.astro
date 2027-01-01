@@ -1,20 +1,298 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
-import { WHATSAPP_MESSAGES } from '../config/site';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, landscapingWhatsappLink, whatsappLink, WHATSAPP_MESSAGES } from '../config/site';
+
+// Each business has its own number, so the page sorts visitors by side first:
+// the numbers are labelled by business, and the form picks the right one.
+const a = SITE.address;
+const lines = [
+  {
+    name: 'Landscaping',
+    phone: SITE.landscaping.phoneDisplay,
+    tel: SITE.landscaping.phoneHref,
+    wa: landscapingWhatsappLink(WHATSAPP_MESSAGES.landscaping),
+    event: 'contact_landscaping',
+  },
+  {
+    name: 'Return gifts and everything else',
+    phone: SITE.phoneDisplay,
+    tel: SITE.phoneHref,
+    wa: whatsappLink(WHATSAPP_MESSAGES.gifts),
+    event: 'contact_gifts',
+  },
+];
 ---
 
 <BaseLayout
   title="Contact Laughing Earth, Villivakkam, Chennai"
-  description="Call or WhatsApp +91 76958 14300 for landscaping or +91 86681 96940 for return gifts, email info@laughingearthchennai.com, or visit Laughing Earth in Villivakkam, Chennai."
+  description={`Call or WhatsApp ${SITE.landscaping.phoneDisplay} for landscaping or ${SITE.phoneDisplay} for return gifts, email ${SITE.email}, or visit Laughing Earth in Villivakkam, Chennai.`}
   theme="gifts"
   whatsappMessage={WHATSAPP_MESSAGES.general}
 >
-  <PagePlaceholder
-    eyebrow="Contact"
-    title="Let's talk gardens and gifts"
-    lead="Call, WhatsApp or visit us in Villivakkam, Chennai. The full contact page with map and enquiry form is coming soon."
-    phase="Phase 4"
-    whatsappMessage={WHATSAPP_MESSAGES.general}
-  />
+  <Section tone="base" reveal={false}>
+    <div class="contact">
+      <div class="contact__ways">
+        <h1>Let's talk gardens and gifts</h1>
+        <p class="lead">Each side has its own number. Both take calls and WhatsApp messages.</p>
+
+        <ul class="numbers" role="list">
+          {
+            lines.map((l) => (
+              <li>
+                <h2>{l.name}</h2>
+                <a class="numbers__phone" href={l.tel}>{l.phone}</a>
+                <a
+                  class="numbers__wa"
+                  href={l.wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-event="whatsapp_click"
+                  data-event-label={l.event}
+                >
+                  <Icon name="whatsapp" size={20} />
+                  <span>
+                    WhatsApp <span class="sr-only">{l.name}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="contact__mail">
+          Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+      </div>
+
+      <!-- Without JavaScript this still opens WhatsApp with the message text -->
+      <form
+        class="form"
+        data-tone="paper"
+        data-contact-form
+        action={`https://wa.me/${SITE.whatsappNumber}`}
+        method="get"
+        target="_blank"
+        aria-labelledby="form-title"
+      >
+        <h2 id="form-title">Send us a message</h2>
+        <label class="form__field">
+          <span>Which service?</span>
+          <select name="service" required>
+            <option value="">Choose one</option>
+            <option value="landscaping">Landscaping</option>
+            <option value="gifts">Return gifts</option>
+            <option value="other">Something else</option>
+          </select>
+        </label>
+        <label class="form__field">
+          <span>Your name</span>
+          <input type="text" name="name" autocomplete="name" autocapitalize="words" maxlength="80" required />
+        </label>
+        <label class="form__field">
+          <span>Your message</span>
+          <textarea name="text" rows="5" maxlength="800" required aria-describedby="form-hint"></textarea>
+        </label>
+        <p class="form__hint" id="form-hint">
+          For a garden, tell us the area and its rough size. For gifts, tell us the date and guest count.
+        </p>
+        <Button type="submit" icon="whatsapp" iconPosition="start" data-event="whatsapp_click" data-event-label="contact_form">
+          Continue on WhatsApp
+        </Button>
+        <p class="form__note" data-contact-status role="status">
+          WhatsApp opens with your message ready. Nothing sends until you tap send.
+        </p>
+      </form>
+    </div>
+  </Section>
+
+  <Section tone="alt" labelledby="visit-title" reveal={false}>
+    <div class="place">
+      <div class="place__copy">
+        <h2 id="visit-title">Visit us</h2>
+        <address>
+          {a.street},<br />
+          {a.locality}, {a.city},<br />
+          {a.region} {a.postalCode}
+        </address>
+        <Button href={SITE.maps.link} external>Get directions</Button>
+      </div>
+      <iframe
+        class="place__map"
+        src={SITE.maps.embed}
+        title="Map showing Laughing Earth in Villivakkam, Chennai"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+    </div>
+  </Section>
 </BaseLayout>
+
+<script>
+  import { init } from '../scripts/contact';
+  init();
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .contact__ways {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+  }
+
+  /* ---------- Numbers ---------- */
+  .numbers {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .numbers li {
+    display: grid;
+    justify-items: start;
+  }
+
+  .numbers h2 {
+    font-family: var(--font-body);
+    font-size: var(--text-18);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  .numbers__phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+    font-variant-numeric: lining-nums;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .numbers__wa {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-target);
+    color: var(--text);
+  }
+
+  .contact__mail a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    margin-left: var(--space-1);
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .numbers__phone:hover {
+      text-decoration: underline;
+    }
+  }
+
+  /* ---------- Form ---------- */
+  .form {
+    display: grid;
+    gap: var(--space-5);
+    align-self: start;
+    padding: clamp(var(--space-5), 4vw, var(--space-7));
+    border-radius: var(--radius-panel);
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .form h2 {
+    font-size: var(--text-h3);
+  }
+
+  .form__field > span {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-weight: var(--weight-semibold);
+  }
+
+  .form__field :is(input, select, textarea) {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.65em 0.9em;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background-color: color-mix(in srgb, var(--bg) 45%, white);
+    color: var(--text);
+    font-size: var(--text-16);
+  }
+
+  .form__field textarea {
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  .form__field :is(input, select, textarea):focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+    border-radius: 12px;
+  }
+
+  .form__hint,
+  .form__note {
+    font-size: var(--text-16);
+    color: var(--muted);
+  }
+
+  .form__hint {
+    margin-top: calc(-1 * var(--space-3));
+  }
+
+  /* ---------- Map ---------- */
+  .place {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .place__copy {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-5);
+  }
+
+  .place address {
+    font-style: normal;
+    font-size: var(--text-18);
+  }
+
+  .place__map {
+    display: block;
+    width: 100%;
+    height: clamp(18rem, 42vw, 28rem);
+    border: 0;
+    border-radius: var(--radius-image);
+    background: color-mix(in srgb, var(--text) 12%, transparent);
+  }
+
+  @media (min-width: 960px) {
+    .contact {
+      grid-template-columns: 1.1fr 1fr;
+    }
+
+    .place {
+      grid-template-columns: 1fr 1.8fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

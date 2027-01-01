@@ -26,6 +26,7 @@ Ready-to-run Claude Code project for the Laughing Earth static website.
 ## Before launch
 
 - Replace placeholder images listed in `IMAGES-NEEDED.md`
-- Fill the Formspree and GA4 IDs
+- Get the client's approval of the policy wording in `src/policies/`
+- Fill the GA4 ID
 - Add the client's landscaping services, prices and reviews
 - Follow `DEPLOY.md` (created in Phase 4)
