@@ -15,7 +15,7 @@ export const SITE = {
     phoneHref: 'tel:+917695814300',
     whatsappNumber: '917695814300',
   },
-  email: 'info@laughingearth.in',
+  email: 'info@laughingearthchennai.com',
   instagram: 'https://www.instagram.com/laughingearth_plantshop/',
   address: {
     street: '8B, Sastha Nagar Annex, opposite Thathan Kuppam lake, Rajiv Gandhi Nagar',

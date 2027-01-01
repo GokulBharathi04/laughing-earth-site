@@ -103,7 +103,7 @@ More products will be added later via `data/products.json`.
 - **Address:** 8B, Sastha Nagar Annex, opposite Thathan Kuppam lake, Rajiv Gandhi Nagar, Villivakkam, Chennai, Tamil Nadu 600049
 - **Call / WhatsApp, Landscaping:** +91 76958 14300 (wa.me/917695814300), from 23 Dec 2026
 - **Call / WhatsApp, Return Gifts and general:** +91 86681 96940 (wa.me/918668196940)
-- **Email:** info@laughingearth.in
+- **Email:** info@laughingearthchennai.com
 - **Instagram:** https://www.instagram.com/laughingearth_plantshop/
 - **Brand line:** "At Laughing Earth, we believe that plants have the power to bring joy, peace, and beauty to every space."
 - **Policy pages:** terms, privacy, returns, disclaimer (placeholder copy until the client supplies final text)
