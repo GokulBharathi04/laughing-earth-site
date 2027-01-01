@@ -1,0 +1,38 @@
+# Server settings for Hostinger (Apache / LiteSpeed). Astro copies this file into
+# dist/ unchanged. GitHub Pages and the local dev server ignore it.
+
+Options -Indexes
+DirectoryIndex index.html
+
+# Send every visitor to https://laughingearthchennai.com. The rules name the live
+# domain on purpose, so a Hostinger preview address still works for testing before
+# the DNS is switched. /.well-known/ is left alone so SSL certificates can renew.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # http to https. X-Forwarded-Proto avoids a redirect loop behind a CDN.
+  RewriteCond %{HTTP_HOST} ^(www\.)?laughingearthchennai\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://laughingearthchennai.com%{REQUEST_URI} [R=301,L]
+
+  # www to the main address
+  RewriteCond %{HTTP_HOST} ^www\.laughingearthchennai\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://laughingearthchennai.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Browsers remember to use https for a year (ignored on plain http)
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Files are only used as the type they are served as
+  Header always set X-Content-Type-Options "nosniff"
+  # Other websites cannot show this site inside a frame
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+  # Other websites see only the domain a visitor came from, not the page
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # The site never asks for these
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

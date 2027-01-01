@@ -20,7 +20,8 @@ npm run preview  # serve the built site
 - `src/styles/themes.css`: `data-theme="landscaping"` / `"gifts"` variable sets and `data-tone` (base / alt / deep)
 - `src/components/`: Header, Footer, WhatsAppButton, Button, Section, Card, Logo, Leaves, Icon
 - `src/config/site.ts`: business details, nav, policy links, WhatsApp link builder
-- `src/pages/`: routes. `/styleguide` is an internal (noindex) page for reviewing the components
+- `src/pages/`: routes
+- `public/.htaccess`: HTTPS and `www` redirects plus security headers for Hostinger (GitHub Pages ignores it)
 - `public/images/`: placeholder images, all listed in `IMAGES-NEEDED.md`
 - `data/products.json`: return gift categories and products (prices from the brief); the catalogue renders from it
 
