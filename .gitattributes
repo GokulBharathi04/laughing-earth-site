@@ -1,0 +1,2 @@
+# Server config is read on Linux: keep LF endings even on Windows checkouts.
+public/.htaccess text eol=lf
