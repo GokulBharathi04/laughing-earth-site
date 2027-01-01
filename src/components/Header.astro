@@ -213,12 +213,24 @@ const isCurrent = (href: string) => path === href;
     }
   }
 
-  /* ---- Tablet and up: one row ---- */
+  /* ---- Tablet: one row, with About and Contact still in the menu. Side by side
+     they ran the switch over the name until about 900px. ---- */
   @media (min-width: 768px) {
     .site-header__bar {
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: auto 1fr auto;
       grid-template-areas: 'logo switch nav';
       padding-block: var(--space-3);
+    }
+
+    .switch {
+      justify-self: center;
+    }
+  }
+
+  /* ---- Desktop: About and Contact in the bar, the switch on the true centre ---- */
+  @media (min-width: 960px) {
+    .site-header__bar {
+      grid-template-columns: 1fr auto 1fr;
     }
 
     .site-nav {
@@ -243,11 +255,11 @@ const isCurrent = (href: string) => path === href;
       color: var(--header-text);
     }
   }
-  /* ---- Landscaping: a frosted glass bar the hero video runs underneath.
-     A 72% plum tint keeps the links above 5.5:1 even over bright sky. ---- */
+
+  /* ---- Landscaping: a frosted bar. The 86% night tint keeps the links
+     readable over the cream sections that scroll underneath. ---- */
   :global([data-theme='landscaping']) .site-header {
-    border-bottom: 1px solid rgb(255 255 255 / 0.08);
-    background: color-mix(in srgb, var(--plum-deep) 72%, transparent);
+    background: color-mix(in srgb, var(--night) 86%, transparent);
     -webkit-backdrop-filter: blur(14px) saturate(130%);
     backdrop-filter: blur(14px) saturate(130%);
   }
