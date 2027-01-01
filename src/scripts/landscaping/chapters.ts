@@ -7,7 +7,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { SplitText } from 'gsap/SplitText';
 import { landscapingWhatsappLink } from '../../config/site';
-import { init as enquiry } from './enquiry';
 import { buildServicesStage } from './services-stage';
 
 type Move = { els: Element[]; from: Record<string, any>; dur: number; ease: string; at?: number; stagger?: number };
@@ -178,65 +177,11 @@ export function init() {
     });
   }
 
-  /* Site visit: the existing enquiry form, shown one step at a time. */
-  function setupWizard() {
-    const form = document.querySelector<HTMLFormElement>('[data-enquiry-form]');
-    if (!form) return; // no site-visit wizard on this version of the page
-    const steps = qsa('[data-step]', form);
-    const dots = qsa('.progress li');
-    let at = 0;
-    steps.forEach((s, i) => (s.hidden = i !== 0));
-    const valid = (step: HTMLElement) => {
-      let ok = true;
-      qsa<HTMLInputElement>('input,select,textarea', step).forEach((f) => {
-        const good = f.checkValidity();
-        f.classList.toggle('invalid', !good);
-        f.setAttribute('aria-invalid', String(!good));
-        if (!good && ok) {
-          f.reportValidity();
-          ok = false;
-        }
-      });
-      return ok;
-    };
-    const go = (i: number) => {
-      const from = steps[at];
-      const to = steps[i];
-      at = i;
-      dots.forEach((d, k) => {
-        d.classList.toggle('active', k === i);
-        d.classList.toggle('done', k < i);
-      });
-      const show = () => {
-        from.hidden = true;
-        to.hidden = false;
-        qs<HTMLElement>('input,select,textarea', to)?.focus({ preventScroll: true });
-      };
-      if (reduced) return show();
-      gsap.to(from, {
-        opacity: 0,
-        y: -14,
-        filter: 'blur(5px)',
-        duration: 0.25,
-        ease: 'power2.in',
-        onComplete: () => {
-          gsap.set(from, { clearProps: 'all' });
-          show();
-          gsap.fromTo(to, { opacity: 0, y: 18, filter: 'blur(5px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5, ease: 'power3.out', clearProps: 'all' });
-        },
-      });
-    };
-    qsa('[data-next]', form).forEach((b) => b.addEventListener('click', () => valid(steps[at]) && go(at + 1)));
-    qsa('[data-prev]', form).forEach((b) => b.addEventListener('click', () => go(at - 1)));
-  }
-
   setupHeader();
   setupMenu();
   setupVideos();
   setupFrames();
   setupCard();
-  setupWizard();
-  enquiry();
   qsa('[data-current-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
 
   /* Reduced motion: no curtain, native scrolling, everything simply visible. */
